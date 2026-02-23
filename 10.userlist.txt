@@ -1,0 +1,10 @@
+userlist:
+  - uname: sales13
+    ushell: /bin/bash
+    upass: Redhat
+  - uname: sales14
+    ushell: /bin/csh
+    upass: Ubuntu1
+  - uname: sales15
+    ushell: /bin/sh
+    upass: P@ssw0rd

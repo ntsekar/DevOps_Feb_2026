@@ -1,0 +1,25 @@
+---
+- name: create salesgroup and add s1,s2,s3 in to group
+  hosts: all
+  tasks:
+    - name: create salesgroup
+      group: 
+        name: salesgroup
+        state: present
+    - name: marketing
+      group: 
+        name: marketinggroup
+        state: present
+    - name: create multiple users
+      ansible.builtin.user:
+        state: present
+        append: yes
+        groups: salesgroup 
+          # - salesgroup
+          # - marketinggroup
+        name: "{{item}}" #loop through
+      #with_items:
+      loop: 
+        - sales1
+        - sales2
+        - sales3

@@ -1,0 +1,14 @@
+---
+- name: install application and df-h report file
+  hosts: all
+  vars_files: 7.mydata.txt #absolute path
+  # vars:
+  #   appname: dialog
+  #   filename: diskreport
+  tasks:
+    - name: "install app {{appname}}"
+      dnf:
+        name: "{{appname}}"
+        state: latest
+    - name: create df report
+      shell: "df -h > /tmp/{{filename}}.txt"

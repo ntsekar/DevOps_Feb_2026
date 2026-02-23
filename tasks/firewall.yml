@@ -1,0 +1,7 @@
+- name: "open firewall {{ appport }}"
+  firewalld:
+    port: "{{appport}}"
+  # service: mysql #http    ftp
+    state: enabled
+    permanent: true
+    immediate: yes  

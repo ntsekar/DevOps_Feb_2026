@@ -1,0 +1,5 @@
+- name: "create user {{ usr }}"
+  user:
+    name: "{{ usr }}"
+    state: present
+    shell: /bin/sh

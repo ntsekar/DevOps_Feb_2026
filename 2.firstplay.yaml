@@ -1,0 +1,15 @@
+#playbook is collection of plays
+--- #marking start of a play [optional]
+- name: Play1 - my first ansible play #[optional]
+  hosts: all #mandatory target systems as per inventory groups/names
+  tasks: #mandatory list of tasks 
+    - name: task1 - copy a file from master to nodes
+      copy:
+        src: 0.intro.yaml #get src from master
+        dest: /tmp/intro.txt
+    - name: task2 - get file info
+      shell: ls -l /tmp/intro.txt
+    # - name: task3 - rename the file
+    #   command: mv /tmp/intro.txt /tmp/newname.txt
+    # - name: task4 - get file info
+    #   shell: ls -l /tmp/newname.txt

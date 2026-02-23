@@ -1,0 +1,4 @@
+appname: dialog
+filename: dr.txt
+sname: shajahan
+mobile: 3344455

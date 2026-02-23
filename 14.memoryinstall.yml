@@ -1,0 +1,10 @@
+---
+- name: deploy app memory size condition meets
+  hosts: all
+  tasks:
+    - name: deploy dovecot if memory is 4GB
+      dnf: 
+        name: dovecot
+        state: latest
+      when: ansible_memtotal_mb == 1607
+    - 

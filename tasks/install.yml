@@ -1,0 +1,4 @@
+- name: "install app {{ app }}"
+  dnf:
+    name: "{{app}}"
+    state: latest

@@ -1,0 +1,30 @@
+---
+- name: create salesgroup and add sales users in to group
+  hosts: all
+  vars_files: 10.userlist.txt
+#  vars:
+    # userslist:
+    #     - sales4
+    #     - sales5
+    #     - sales6
+  tasks:
+    - name: create salesgroup
+      group: 
+        name: salesgroup
+        state: present
+    - name: marketing
+      group: 
+        name: marketinggroup
+        state: present
+    - name: create multiple users
+      ansible.builtin.user:
+        state: present
+        append: yes
+        groups: salesgroup 
+          # - salesgroup
+          # - marketinggroup
+        name: "{{item.uname}}" #loop through
+        shell: "{{item.ushell}}"    #/bin/bash #/bin/sh, /bin/zsh, /bin/nologin
+        password: "{{item.upass | password_hash('sha512')}}"
+      #with_items:
+      loop: "{{userlist}}"

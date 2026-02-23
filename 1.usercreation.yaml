@@ -1,0 +1,8 @@
+- name: create user account
+  hosts: webservers
+  tasks:
+    - name: use user moduel to create
+      user: 
+        name: test1
+        state: present
+        

@@ -1,0 +1,24 @@
+---
+- name: deploy apps based on vars
+  hosts: all
+  vars: 
+    app: httpd #mariadb-server
+    appservice: httpd #mariadb
+    appport: 80/tcp #3306/tcp
+  tasks: 
+    - name: "install app {{ app }}"
+      dnf:
+        name: "{{app}}"
+        state: latest
+    - name: "enable service {{ appservice }}"
+      service:
+        name: "{{appservice}}"
+        state: started
+        enabled: true 
+    - name: "open firewall {{ appport }}"
+      firewalld:
+        port: "{{appport}}"
+        # service: mysql #http    ftp
+        state: enabled
+        permanent: true
+        immediate: yes 

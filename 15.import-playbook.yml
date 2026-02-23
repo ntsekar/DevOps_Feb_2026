@@ -1,0 +1,5 @@
+#import-playbooks
+- name: deploy front web app
+  ansible.builtin.import_playbook: "3.deploywebserver.yml"
+- name: deploy backend dbservers
+  ansible.builtin.import_playbook: "4.mariadbdeploy.yml"

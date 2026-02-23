@@ -1,0 +1,14 @@
+---
+- name: deploy app when os condition meets
+  hosts: all
+  tasks:
+    - name: deploy httpd if RedHat os family
+      dnf: 
+        name: httpd
+        state: latest
+      when: ansible_os_family == "RedHat"
+    - name: deploy httpd if Debian os family
+      dnf: 
+        name: nginx
+        state: latest
+      when: ansible_os_family == "Debian"

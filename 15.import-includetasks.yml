@@ -1,0 +1,12 @@
+---
+- name: deploy app, copy file and create user
+  hosts: webservers
+  vars:
+    usr: test123
+    z: "my test value"
+  tasks:
+    - name: import user task from tasks folder
+      ansible.builtin.import_tasks: tasks/user.yml
+
+    - name: import copy from tasks folder
+      ansible.builtin.import_tasks: tasks/copy.yml

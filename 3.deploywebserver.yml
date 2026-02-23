@@ -1,0 +1,25 @@
+---
+- name: play1- deploy web server, start/enable service, open firewall port 80, create Homepage
+  hosts: webservers
+  tasks:
+    - name: t1-install httpd
+      ansible.builtin.dnf:
+        name: httpd
+        state: latest #present - #latest (1.1 -200)->(1.2-50)
+    - name: enable and start httpd service
+      ansible.builtin.service:
+        enabled: true
+        name: httpd
+        state: started
+        
+    - name: set firewall to allow port 80/http and reload
+      ansible.posix.firewalld:
+        port: 80/tcp
+        state: enabled
+        permanent: true
+        immediate: yes
+      
+    - name: create HP content
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        content: "This web server deployed using ansible by Devops Team"

@@ -1,0 +1,4 @@
+- name: "use copy from content {{z}}"
+  copy:
+    content: "this is created{{z}} using ansible"
+    dest: /tmp/appcontent.cfg

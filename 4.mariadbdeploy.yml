@@ -1,0 +1,22 @@
+---
+- name: play1- deploy mariadb server, start/enable service, open firewall port 3306, 
+  hosts: dbservers
+  tasks:
+    - name: t1-install mariadb
+      ansible.builtin.dnf:
+        name: mariadb-server
+        state: latest #present - #latest (1.1 -200)->(1.2-50)
+    - name: enable and start mariadb service
+      ansible.builtin.service:
+        enabled: true
+        name: mariadb.service
+        state: started
+        
+    - name: set firewall to allow port 3306/http and reload
+      ansible.posix.firewalld:
+        port: 3306/tcp
+        #service: mysql
+        state: enabled
+        permanent: true
+        immediate: yes
+      
